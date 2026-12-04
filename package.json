@@ -1,6 +1,6 @@
 {
   "name": "promise-cached",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Transparent cache for promise response for Node.js",
   "main": "index.js",
   "scripts": {
@@ -33,16 +33,26 @@
     "url": "https://github.com/nemanjan00/promise-cached/issues"
   },
   "homepage": "https://github.com/nemanjan00/promise-cached#readme",
-  "dependencies": {
-    "eslint": "^6.8.0",
-    "husky": "^4.0.6",
-    "implement-js": "^0.0.27",
+  "peerDependencies": {
     "node-cache-redis": "^2.14.0",
     "redis": "^2.8.0"
   },
+  "peerDependenciesMeta": {
+    "node-cache-redis": {
+      "optional": true
+    },
+    "redis": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "eslint": "^6.8.0",
     "eslint-plugin-mocha": "^6.2.2",
+    "husky": "^4.0.6",
+    "implement-js": "^0.0.27",
     "mocha": "^7.0.0",
-    "nyc": "^15.0.0"
+    "node-cache-redis": "^2.14.0",
+    "nyc": "^15.0.0",
+    "redis": "^2.8.0"
   }
 }

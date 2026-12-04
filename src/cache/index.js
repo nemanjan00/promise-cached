@@ -2,12 +2,10 @@ const url = require("url");
 
 const config = require("../config");
 
-const memory = require("./memory-cache");
-const redis = require("./redis-cache");
-
+// Engines are required on first use, so redis packages are only needed for redis:// urls
 const engines = {
-	memory,
-	redis
+	memory: () => require("./memory-cache"),
+	redis: () => require("./redis-cache")
 };
 
 module.exports = (connectionUrl, options) => {
@@ -21,6 +19,14 @@ module.exports = (connectionUrl, options) => {
 		return Promise.reject("Specified cache protocol is not recognised: " + settingsUrl);
 	}
 
-	return engines[settings.protocol](settingsUrl, options);
+	let engine;
+
+	try {
+		engine = engines[settings.protocol]();
+	} catch(error) {
+		return Promise.reject(error);
+	}
+
+	return engine(settingsUrl, options);
 };
 
