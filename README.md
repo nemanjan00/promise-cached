@@ -1,5 +1,7 @@
 # promise-cached [![See on Github](https://github.com/themes/tactile/images/octocat-icon.png)](https://github.com/nemanjan00/promise-cached#promise-cached-)
 
+[![CI](https://github.com/nemanjan00/promise-cached/actions/workflows/ci.yml/badge.svg)](https://github.com/nemanjan00/promise-cached/actions/workflows/ci.yml)
+
 Transparent cache for functions that return promises, for Node.js. Wrap a function once, and calls
 with the same arguments are answered from a memory or Redis cache.
 
@@ -219,8 +221,12 @@ The pre-commit hook ([husky](https://github.com/typicode/husky)) runs `yarn lint
 
 ### CI
 
-`.gitlab-ci.yml` runs two jobs on GitLab: `lint` (`yarn lint-all`) and `test` (`yarn test` against
-a Redis service, with the coverage shown in GitLab).
+The same two jobs run on GitHub Actions (`.github/workflows/ci.yml`, on every push and pull
+request) and on GitLab (`.gitlab-ci.yml`):
+
+* `lint`: `yarn lint-all`
+* `test`: `yarn test` against a Redis service. It fails below 100 % coverage. GitLab also shows
+  the coverage figure.
 
 ### Version numbering
 

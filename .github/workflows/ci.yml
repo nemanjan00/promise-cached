@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      # node from 25 on no longer ships yarn; the yarn package on npm is classic 1.x
+      - run: command -v yarn || npm install -g yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint-all
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      TEST_REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: command -v yarn || npm install -g yarn
+      - run: yarn install --frozen-lockfile
+      # fails below 100 % coverage (nyc check-coverage in package.json)
+      - run: yarn test

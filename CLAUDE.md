@@ -9,6 +9,7 @@ Always use the `/implement-js` skill when changing code here.
   Redis engine tests need a Redis, at `TEST_REDIS_URL` or `redis://127.0.0.1:6379`.
 - `yarn lint` checks staged files only (it is the pre-commit hook, husky 4). `yarn lint-all`
   checks everything.
-- CI is GitLab (`.gitlab-ci.yml`): `lint` and `test` with a Redis service. Node images from 25 on
-  have no yarn, so the job installs it.
+- CI runs on GitHub Actions (`.github/workflows/ci.yml`) and GitLab (`.gitlab-ci.yml`), with the
+  same `lint` and `test` jobs (Redis service). Keep the two in step. Node from 25 on has no
+  yarn, so both install it.
 - Keep the README changelog up to date with each version.
