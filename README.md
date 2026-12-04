@@ -221,12 +221,10 @@ The pre-commit hook ([husky](https://github.com/typicode/husky)) runs `yarn lint
 
 ### CI
 
-The same two jobs run on GitHub Actions (`.github/workflows/ci.yml`, on every push and pull
-request) and on GitLab (`.gitlab-ci.yml`):
+GitHub Actions (`.github/workflows/ci.yml`) runs two jobs on every push and pull request:
 
 * `lint`: `yarn lint-all`
-* `test`: `yarn test` against a Redis service. It fails below 100 % coverage. GitLab also shows
-  the coverage figure.
+* `test`: `yarn test` against a Redis service. It fails below 100 % coverage.
 
 ### Version numbering
 
