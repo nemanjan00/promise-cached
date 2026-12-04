@@ -1,4 +1,4 @@
-# promise-cached [![See on Github](https://github.com/themes/tactile/images/octocat-icon.png)](https://github.com/nemanjan00/promise-cached#promise-cached-)
+# promise-cached
 
 [![CI](https://github.com/nemanjan00/promise-cached/actions/workflows/ci.yml/badge.svg)](https://github.com/nemanjan00/promise-cached/actions/workflows/ci.yml)
 
