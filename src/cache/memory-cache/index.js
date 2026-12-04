@@ -24,9 +24,16 @@ module.exports = (...args) => {
 					delete storage._ttlTimeouts[name];
 				}
 
-				storage._ttlTimeouts[name] = setTimeout(() => {
+				const timeout = setTimeout(() => {
 					delete storage._storage[name];
 				}, storage._options.ttl);
+
+				// Expiry should not keep the process alive; browsers return a number without unref
+				if(typeof timeout.unref === "function") {
+					timeout.unref();
+				}
+
+				storage._ttlTimeouts[name] = timeout;
 			}
 
 			return Promise.resolve();

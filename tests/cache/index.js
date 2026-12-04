@@ -19,6 +19,19 @@ describe("cache", function() {
 		});
 	});
 
+	it("Memory ttl timers do not keep the process alive", function(done) {
+		cache("memory://", { ttl: 60 * 1000 }).then(implementation => {
+			return implementation.store("unref", "value").then(() => {
+				if(implementation._ttlTimeouts.unref.hasRef()) {
+					done(new Error("Timer keeps the process alive"));
+					return;
+				}
+
+				done();
+			});
+		}).catch(done);
+	});
+
 	require("./storage")("Memory", cache("memory://", { ttl: 1000 }), true);
 	require("./storage")("Redis", cache(REDIS_URL, { ttl: 1000 }), true);
 
